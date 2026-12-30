@@ -1,14 +1,11 @@
 <p align="center">
   <a href="https://marcosmacedo.dev/">
-    <picture>
-      <source media="(prefers-reduced-motion: reduce)" srcset="./assets/vitoria.webp">
-      <img src="./assets/mare.webp" width="100%" alt="Marcos Macêdo, técnico de redes em Vitória, ES. Uma jubarte feita de pontos de rede nada entre 444 filamentos de luz. Abrir portfólio.">
-    </picture>
+    <img src="./assets/marcos-macedo.webp" width="100%" alt="Marcos Macêdo, técnico de redes. Abrir portfólio.">
   </a>
 </p>
 
 <p align="center">
-  Sou <strong>técnico de redes</strong> e estudo <strong>Ciência da Computação</strong> na UVV, com foco em cibersegurança.<br>
+  Sou <strong>técnico de redes</strong> e estudo <strong>Ciência da Computação</strong>, com foco em cibersegurança.<br>
   Configuro roteadores MikroTik e firewalls FortiGate, monitoro links e automatizo tarefas com <strong>Python</strong>.
 </p>
 
