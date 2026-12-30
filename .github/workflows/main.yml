@@ -1,4 +1,4 @@
-name: Atualizar calendário de contribuições
+name: Atualizar onda de contribuições
 
 on:
   schedule:
@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: [".github/workflows/main.yml"]
+    paths: [".github/workflows/main.yml", ".github/mare.py"]
 
 permissions:
   contents: write
@@ -14,40 +14,36 @@ permissions:
 concurrency: calendario
 
 jobs:
-  calendario:
+  atividade:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
-        with:
-          ref: output
-
-      - name: Gerar a animação nos dois temas
-        uses: Platane/snk/svg-only@d8f6715049803e982ee5ff501b6b9b7d5deeb09b # v3
-        with:
-          github_user_name: ${{ github.repository_owner }}
-          outputs: |
-            github-contribution-grid-snake.svg?color_snake=#db4a32&color_dots=#e5eaf5,#addfea,#56bbd6,#4672db,#5639b4
-            github-contribution-grid-snake-dark.svg?color_snake=#ffac72&color_dots=#202941,#373b84,#5462db,#45ade4,#70f3e1
-
-      - name: Publicar apenas calendários completos
+      - name: Desenhar as ondas com os dados públicos do perfil
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LOGIN: ${{ github.repository_owner }}
         run: |
-          python3 - <<'PY'
-          from pathlib import Path
-          from xml.etree import ElementTree
-          reduced = "@media (prefers-reduced-motion:reduce){*{animation:none!important}}"
-          for suffix in ("", "-dark"):
-              path = Path(f"github-contribution-grid-snake{suffix}.svg")
-              svg = path.read_text(encoding="utf-8").replace("</style>", reduced + "</style>", 1)
-              root = ElementTree.fromstring(svg)
-              if len(root.findall(".//{*}rect")) < 350:
-                  raise SystemExit("Calendário incompleto. Mantendo a versão anterior.")
-              path.write_text(svg, encoding="utf-8")
-          PY
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add github-contribution-grid-snake.svg github-contribution-grid-snake-dark.svg
+          set -eo pipefail
+          gh api graphql -f login="$LOGIN" -f query='
+            query($login:String!) {
+              user(login:$login) {
+                contributionsCollection {
+                  contributionCalendar {
+                    weeks { contributionDays { date contributionCount } }
+                  }
+                }
+              }
+            }' | python3 .github/mare.py "$RUNNER_TEMP/atividade.svg"
+      - name: Atualizar somente o gráfico
+        run: |
+          git fetch origin output
+          git switch --detach FETCH_HEAD
+          cp "$RUNNER_TEMP/atividade.svg" atividade.svg
+          git add atividade.svg
           if ! git diff --cached --quiet; then
-            git commit -m "Atualiza o calendário de contribuições"
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m "Atualiza a onda de contribuições"
             git push origin HEAD:output
           fi
