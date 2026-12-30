@@ -1,11 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 134 38" width="402" height="114" role="img">
-<title>Portfólio</title><defs><clipPath id="frame"><rect width="134" height="38" rx="10"/></clipPath></defs>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 134 40" width="402" height="120" role="img">
+<title>Portfólio</title><defs><clipPath id="frame"><rect width="134" height="40" rx="20"/></clipPath></defs>
 <g clip-path="url(#frame)" font-family="Segoe UI, Arial, sans-serif">
-<path fill="#72efdc" d="M0 0h134v38h-134z"/>
-<rect x=".5" y=".5" width="133" height="37" rx="10" stroke="#8096c9" stroke-opacity=".32" fill="none"/>
-<g transform="translate(21.5 9)" fill="none" stroke-width="1.8" stroke="#071930">
+<linearGradient id="tide" ><stop offset="0.000" stop-color="#74f2e3" stop-opacity="1"/><stop offset="1.000" stop-color="#8cceff" stop-opacity="1"/></linearGradient>
+<path fill="url(#tide)" d="M0 0h134v40h-134z"/>
+<rect x=".5" y=".5" width="133" height="39" rx="20" stroke="#8096c9" stroke-opacity=".32" fill="none"/>
+<g transform="translate(21.5 10)" fill="none" stroke-width="1.8" stroke="#071930">
 <circle cx="10" cy="10" r="8.5"/><ellipse cx="10" cy="10" rx="3.6" ry="8.5"/><path d="M2 10h16"/>
 </g>
-<text x="50.5" y="24.5" fill="#0a1834" font-size="14.5" font-weight="600">Portfólio</text>
+<text x="50.5" y="25.5" fill="#0a1834" font-size="14.5" font-weight="600">Portfólio</text>
 </g>
 </svg>

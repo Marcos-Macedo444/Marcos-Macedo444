@@ -1,11 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 134 38" width="402" height="114" role="img">
-<title>E-mail</title><defs><clipPath id="frame"><rect width="134" height="38" rx="10"/></clipPath></defs>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 134 40" width="402" height="120" role="img">
+<title>E-mail</title><defs><clipPath id="frame"><rect width="134" height="40" rx="20"/></clipPath></defs>
 <g clip-path="url(#frame)" font-family="Segoe UI, Arial, sans-serif">
-<path fill="#121d39" d="M0 0h134v38h-134z"/>
-<rect x=".5" y=".5" width="133" height="37" rx="10" stroke="#8096c9" stroke-opacity=".32" fill="none"/>
-<g transform="translate(30.5 9)" fill="none" stroke-width="1.8" stroke="#ffc391">
+<linearGradient id="tide" ><stop offset="0.000" stop-color="#091831" stop-opacity="1"/><stop offset="1.000" stop-color="#131731" stop-opacity="1"/></linearGradient>
+<path fill="url(#tide)" d="M0 0h134v40h-134z"/>
+<rect x=".5" y=".5" width="133" height="39" rx="20" stroke="#8096c9" stroke-opacity=".32" fill="none"/>
+<g transform="translate(30.5 10)" fill="none" stroke-width="1.8" stroke="#bda7ff">
 <rect x="1" y="3.5" width="18" height="13" rx="2"/><path d="M2 5l8 6 8-6"/>
 </g>
-<text x="59.5" y="24.5" fill="#eff6ff" font-size="14.5" font-weight="600">E-mail</text>
+<text x="59.5" y="25.5" fill="#eff6ff" font-size="14.5" font-weight="600">E-mail</text>
 </g>
 </svg>
