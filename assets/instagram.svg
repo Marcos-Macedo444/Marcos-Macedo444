@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 134 38" width="402" height="114" role="img">
+<title>Instagram</title><defs><clipPath id="frame"><rect width="134" height="38" rx="10"/></clipPath></defs>
+<g clip-path="url(#frame)" font-family="Segoe UI, Arial, sans-serif">
+<path fill="#121d39" d="M0 0h134v38h-134z"/>
+<rect x=".5" y=".5" width="133" height="37" rx="10" stroke="#8096c9" stroke-opacity=".32" fill="none"/>
+<g transform="translate(16.5 9)" fill="none" stroke-width="1.8" stroke="#ff95b5">
+<rect x="1.5" y="1.5" width="17" height="17" rx="5"/><circle cx="10" cy="10" r="4"/><circle cx="15" cy="5" r=".5"/>
+</g>
+<text x="45.5" y="24.5" fill="#eff6ff" font-size="14.5" font-weight="600">Instagram</text>
+</g>
+</svg>
