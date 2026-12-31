@@ -1,6 +1,9 @@
 <p align="center">
   <a href="https://marcosmacedo.dev/">
-    <img src="./assets/marcos-macedo.webp" width="100%" alt="Marcos Macêdo, técnico de redes. Abrir portfólio.">
+    <picture>
+      <source media="(prefers-reduced-motion: reduce)" srcset="./assets/mm-descanso.webp">
+      <img src="./assets/marcos-macedo.svg" width="100%" alt="Marcos Macêdo, técnico de redes. Um gatinho laranja acompanha a luz que percorre as fibras do MM. Abrir portfólio.">
+    </picture>
   </a>
 </p>
 
